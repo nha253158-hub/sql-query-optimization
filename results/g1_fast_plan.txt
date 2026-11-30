@@ -1,0 +1,18 @@
+SELECT u.username, u.email, COUNT(*) AS n_orders, SUM(o.total_amount) AS spent
+FROM users u JOIN orders o ON o.user_id = u.user_id
+GROUP BY u.user_id;
+
+GroupAggregate  (cost=1.14..127160.65 rows=1000000 width=78) (actual time=0.078..1509.651 rows=1000000 loops=1)
+  Group Key: u.user_id
+  Buffers: shared hit=1000008 read=16192
+  ->  Merge Join  (cost=1.14..107160.65 rows=1000000 width=43) (actual time=0.061..876.286 rows=1000000 loops=1)
+        Merge Cond: (u.user_id = o.user_id)
+        Buffers: shared hit=1000008 read=16192
+        ->  Index Scan using users_pkey on users u  (cost=0.42..36759.43 rows=1000000 width=38) (actual time=0.043..180.357 rows=1000000 loops=1)
+              Buffers: shared hit=4 read=13461
+        ->  Index Scan using idx_orders_user_id on orders o  (cost=0.42..55403.77 rows=1000000 width=9) (actual time=0.014..348.736 rows=1000000 loops=1)
+              Buffers: shared hit=1000004 read=2731
+Planning:
+  Buffers: shared hit=173
+Planning Time: 0.598 ms
+Execution Time: 1566.318 ms

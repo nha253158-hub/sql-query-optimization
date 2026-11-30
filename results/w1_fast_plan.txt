@@ -1,0 +1,11 @@
+SELECT order_id, user_id, order_date, total_amount
+FROM orders
+WHERE order_date BETWEEN DATE '2024-03-01' AND DATE '2024-03-07';
+
+Index Scan using idx_orders_order_date on orders  (cost=0.42..781.44 rows=25201 width=17) (actual time=0.038..4.217 rows=26295 loops=1)
+  Index Cond: ((order_date >= '2024-03-01'::date) AND (order_date <= '2024-03-07'::date))
+  Buffers: shared hit=219
+Planning:
+  Buffers: shared hit=107
+Planning Time: 0.454 ms
+Execution Time: 5.382 ms

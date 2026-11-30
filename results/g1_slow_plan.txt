@@ -1,0 +1,22 @@
+SELECT u.username, u.email, COUNT(*) AS n_orders, SUM(o.total_amount) AS spent
+FROM users u JOIN orders o ON o.user_id = u.user_id
+GROUP BY u.username, u.email;
+
+HashAggregate  (cost=171153.01..199278.01 rows=1000000 width=74) (actual time=1528.302..2193.455 rows=1000000 loops=1)
+  Group Key: u.username, u.email
+  Planned Partitions: 64  Batches: 65  Memory Usage: 8209kB  Disk Usage: 61384kB
+  Buffers: shared hit=13224 read=4912, temp read=17880 written=25368
+  ->  Hash Join  (cost=41089.00..78653.01 rows=1000000 width=39) (actual time=394.510..1105.620 rows=1000000 loops=1)
+        Hash Cond: (o.user_id = u.user_id)
+        Buffers: shared hit=13224 read=4912, temp read=10538 written=10538
+        ->  Seq Scan on orders o  (cost=0.00..17360.00 rows=1000000 width=9) (actual time=0.011..124.454 rows=1000000 loops=1)
+              Buffers: shared hit=7353 read=7
+        ->  Hash  (cost=20776.00..20776.00 rows=1000000 width=38) (actual time=393.688..393.689 rows=1000000 loops=1)
+              Buckets: 131072  Batches: 16  Memory Usage: 5427kB
+              Buffers: shared hit=5871 read=4905, temp written=6855
+              ->  Seq Scan on users u  (cost=0.00..20776.00 rows=1000000 width=38) (actual time=0.012..123.436 rows=1000000 loops=1)
+                    Buffers: shared hit=5871 read=4905
+Planning:
+  Buffers: shared hit=260 read=24
+Planning Time: 0.754 ms
+Execution Time: 2243.417 ms

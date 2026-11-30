@@ -1,0 +1,12 @@
+SELECT order_id, user_id, order_date, total_amount
+FROM orders
+WHERE to_char(order_date, 'YYYY-MM-DD') BETWEEN '2024-03-01' AND '2024-03-07';
+
+Seq Scan on orders  (cost=0.00..32360.00 rows=5000 width=17) (actual time=112.159..892.172 rows=26295 loops=1)
+  Filter: ((to_char((order_date)::timestamp with time zone, 'YYYY-MM-DD'::text) >= '2024-03-01'::text) AND (to_char((order_date)::timestamp with time zone, 'YYYY-MM-DD'::text) <= '2024-03-07'::text))
+  Rows Removed by Filter: 973705
+  Buffers: shared hit=4930 read=2430
+Planning:
+  Buffers: shared hit=91
+Planning Time: 0.315 ms
+Execution Time: 893.918 ms

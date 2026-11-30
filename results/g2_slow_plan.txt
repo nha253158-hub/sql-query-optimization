@@ -1,0 +1,18 @@
+SELECT order_id, COUNT(*) AS n_items, SUM(subtotal) AS total
+FROM order_items
+GROUP BY order_id, order_id::text;
+
+GroupAggregate  (cost=0.53..166439.97 rows=886628 width=76) (actual time=0.095..1734.747 rows=1000000 loops=1)
+  Group Key: order_id, ((order_id)::text)
+  Buffers: shared hit=6 read=22730
+  ->  Incremental Sort  (cost=0.53..130923.98 rows=2000000 width=41) (actual time=0.083..943.383 rows=2000000 loops=1)
+        Sort Key: order_id, ((order_id)::text)
+        Presorted Key: order_id
+        Full-sort Groups: 60607  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+        Buffers: shared hit=6 read=22730
+        ->  Index Scan using idx_order_items_order_id on order_items  (cost=0.43..76455.43 rows=2000000 width=41) (actual time=0.033..535.946 rows=2000000 loops=1)
+              Buffers: shared read=22730
+Planning:
+  Buffers: shared hit=89 read=19
+Planning Time: 0.434 ms
+Execution Time: 1792.638 ms

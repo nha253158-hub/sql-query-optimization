@@ -1,0 +1,17 @@
+SELECT status, order_date, COUNT(*) AS n_orders, SUM(total_amount) AS revenue
+FROM orders
+GROUP BY status, order_date
+HAVING MIN(order_date) BETWEEN DATE '2024-03-01' AND DATE '2024-03-07';
+
+HashAggregate  (cost=29860.00..29883.36 rows=7 width=53) (actual time=334.026..334.484 rows=35 loops=1)
+  Group Key: status, order_date
+  Filter: ((min(order_date) >= '2024-03-01'::date) AND (min(order_date) <= '2024-03-07'::date))
+  Batches: 1  Memory Usage: 833kB
+  Rows Removed by Filter: 1300
+  Buffers: shared hit=482 read=6878
+  ->  Seq Scan on orders  (cost=0.00..17360.00 rows=1000000 width=18) (actual time=0.023..78.400 rows=1000000 loops=1)
+        Buffers: shared hit=482 read=6878
+Planning:
+  Buffers: shared hit=161
+Planning Time: 0.394 ms
+Execution Time: 334.664 ms

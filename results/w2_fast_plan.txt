@@ -1,0 +1,11 @@
+SELECT item_id, order_id, product_name, quantity, subtotal
+FROM order_items
+WHERE order_id BETWEEN 500000 AND 501000;
+
+Index Scan using idx_order_items_order_id on order_items  (cost=0.43..79.57 rows=1907 width=35) (actual time=0.037..0.601 rows=2002 loops=1)
+  Index Cond: ((order_id >= 500000) AND (order_id <= 501000))
+  Buffers: shared hit=28
+Planning:
+  Buffers: shared hit=94
+Planning Time: 0.496 ms
+Execution Time: 0.769 ms

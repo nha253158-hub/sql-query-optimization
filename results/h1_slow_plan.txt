@@ -1,0 +1,21 @@
+SELECT order_id, SUM(subtotal) AS total
+FROM order_items
+GROUP BY order_id
+HAVING COUNT(DISTINCT product_name) > 1;
+
+GroupAggregate  (cost=0.52..149223.40 rows=295543 width=36) (actual time=0.177..2178.276 rows=666667 loops=1)
+  Group Key: order_id
+  Filter: (count(DISTINCT product_name) > 1)
+  Rows Removed by Filter: 333333
+  Buffers: shared hit=6 read=22730
+  ->  Incremental Sort  (cost=0.52..120923.98 rows=2000000 width=27) (actual time=0.108..1177.700 rows=2000000 loops=1)
+        Sort Key: order_id, product_name
+        Presorted Key: order_id
+        Full-sort Groups: 60607  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB
+        Buffers: shared hit=6 read=22730
+        ->  Index Scan using idx_order_items_order_id on order_items  (cost=0.43..66455.43 rows=2000000 width=27) (actual time=0.041..508.506 rows=2000000 loops=1)
+              Buffers: shared read=22730
+Planning:
+  Buffers: shared hit=88 read=17
+Planning Time: 0.822 ms
+Execution Time: 2214.173 ms

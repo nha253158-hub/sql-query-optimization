@@ -1,0 +1,12 @@
+SELECT item_id, order_id, product_name, quantity, subtotal
+FROM order_items
+WHERE order_id + 0 BETWEEN 500000 AND 501000;
+
+Seq Scan on order_items  (cost=0.00..58192.00 rows=10000 width=35) (actual time=73.377..164.750 rows=2002 loops=1)
+  Filter: (((order_id + 0) >= 500000) AND ((order_id + 0) <= 501000))
+  Rows Removed by Filter: 1997998
+  Buffers: shared hit=10779 read=7413
+Planning:
+  Buffers: shared hit=76
+Planning Time: 0.339 ms
+Execution Time: 164.879 ms

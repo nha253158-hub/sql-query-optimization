@@ -1,0 +1,13 @@
+SELECT order_id, COUNT(*) AS n_items, SUM(subtotal) AS total
+FROM order_items
+GROUP BY order_id;
+
+GroupAggregate  (cost=0.43..92538.28 rows=886628 width=44) (actual time=0.047..1125.177 rows=1000000 loops=1)
+  Group Key: order_id
+  Buffers: shared read=22730
+  ->  Index Scan using idx_order_items_order_id on order_items  (cost=0.43..66455.43 rows=2000000 width=9) (actual time=0.034..373.287 rows=2000000 loops=1)
+        Buffers: shared read=22730
+Planning:
+  Buffers: shared hit=66 read=23
+Planning Time: 0.497 ms
+Execution Time: 1174.122 ms

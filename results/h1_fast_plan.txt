@@ -1,0 +1,16 @@
+SELECT order_id, SUM(subtotal) AS total
+FROM order_items
+GROUP BY order_id
+HAVING MIN(product_name) <> MAX(product_name);
+
+GroupAggregate  (cost=0.43..99754.85 rows=882195 width=36) (actual time=0.058..1246.858 rows=666667 loops=1)
+  Group Key: order_id
+  Filter: (min((product_name)::text) <> max((product_name)::text))
+  Rows Removed by Filter: 333333
+  Buffers: shared read=22730
+  ->  Index Scan using idx_order_items_order_id on order_items  (cost=0.43..66455.43 rows=2000000 width=27) (actual time=0.036..359.419 rows=2000000 loops=1)
+        Buffers: shared read=22730
+Planning:
+  Buffers: shared hit=77 read=18
+Planning Time: 0.535 ms
+Execution Time: 1278.383 ms
